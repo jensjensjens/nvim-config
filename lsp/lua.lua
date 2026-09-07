@@ -11,7 +11,4 @@ return {
     'selene.yml',
     '.git',
   },
-  diagnostics = {
-
-  }
 }

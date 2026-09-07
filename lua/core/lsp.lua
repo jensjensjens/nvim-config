@@ -1,9 +1,7 @@
 vim.lsp.enable({
   'bash',
-  'cfn-lsp-extra',
   'docker',
   'ghactions',
-  'go',
   'helm',
   'json',
   'lua',
@@ -18,6 +16,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "<space>f", function()
       vim.lsp.buf.format({ async = true })
     end, { buffer = ev.buf, desc = "[F]ormat" })
+
+    vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
   end,
 })
 

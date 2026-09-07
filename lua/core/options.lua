@@ -24,7 +24,7 @@ opt.shiftwidth = 2
 opt.expandtab = true
 opt.autoindent = true
 
-opt.list = false
+opt.list = true
 opt.listchars = {
   lead = "·",
   tab = "⇾ ",
@@ -83,9 +83,17 @@ end
 
 opt.winborder = 'rounded'
 
+-- native completion (0.12), replaces blink.cmp
+opt.autocomplete = true
+opt.complete = { '.', 'w', 'b', 'u', 'o', 'F' }
+opt.completeopt = { 'menuone', 'noselect', 'popup', 'fuzzy' }
+opt.pumborder = 'rounded'
+opt.pummaxwidth = 60
+
 opt.autoread = true -- automatically reload files when they change
 HOME_DIR = os.getenv("HOME")
 --global.python3_host_prog = HOME_DIR .. "/.config/nvim/nvim-venv/bin/python"
 
 global.loaded_ruby_provider = 0
 global.loaded_perl_provider = 0
+global.loaded_python3_provider = 0

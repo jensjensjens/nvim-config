@@ -1,9 +1,20 @@
+-- Explicit, pinned parser set. No more auto-install-on-FileType: opening an
+-- unfamiliar filetype should never trigger an unreviewed clone + compile.
+-- Add a language here deliberately, then re-source/run :lua require('nvim-treesitter').install(...).
+local PARSERS = {
+  "bash", "c", "diff", "dockerfile", "git_config", "gitcommit", "hcl", "helm",
+  "html", "ini", "json", "lua", "markdown", "markdown_inline", "powershell",
+  "python", "query", "regex", "ruby", "terraform", "tmux", "toml", "vim",
+  "vimdoc", "yaml",
+}
+
 return {
-  "nvim-treesitter/nvim-treesitter",
-  lazy = false, -- new main branch does not support lazy loading
-  build = ":TSUpdate",
+  spec = {
+    src = "https://github.com/nvim-treesitter/nvim-treesitter",
+    version = "4916d6592ede8c07973490d9322f187e07dfefac",
+  },
   config = function()
-    -- Register custom powershell parser
+    -- Register custom powershell parser, built from a local checkout under your control.
     local parsers = require("nvim-treesitter.parsers")
     parsers.powershell = {
       install_info = {
@@ -16,21 +27,29 @@ return {
       filetype = "ps1",
     }
 
-    -- Enable treesitter highlighting + folds + auto-install on FileType
-    vim.api.nvim_create_autocmd("FileType", {
-      callback = function(args)
-        local lang = vim.treesitter.language.get_lang(args.match) or args.match
+    local installed = require("nvim-treesitter.config").get_installed()
+    local missing = vim.iter(PARSERS):filter(function(p)
+      return not vim.list_contains(installed, p)
+    end):totable()
+    if #missing > 0 then
+      require("nvim-treesitter.install").install(missing)
+    end
 
-        -- Auto-install missing parsers
-        local installed = require("nvim-treesitter.config").get_installed()
-        if lang and not vim.list_contains(installed, lang) then
-          require("nvim-treesitter.install").install({ lang })
+    -- Re-install the pinned set whenever nvim-treesitter itself is updated via
+    -- `vim.pack.update()`, so parser compatibility tracks the reviewed update.
+    vim.api.nvim_create_autocmd("PackChanged", {
+      callback = function(ev)
+        if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+          require("nvim-treesitter.install").update(PARSERS)
         end
+      end,
+    })
 
-        -- Enable highlighting (pcall in case parser isn't available yet)
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function()
+        -- Enable highlighting (pcall in case the filetype has no parser in PARSERS)
         pcall(vim.treesitter.start)
 
-        -- Enable treesitter-based folding per buffer
         vim.opt_local.foldmethod = "expr"
         vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
         vim.opt_local.foldlevel = 3

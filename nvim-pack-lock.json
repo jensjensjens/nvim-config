@@ -1,0 +1,54 @@
+{
+  "plugins": {
+    "kulala.nvim": {
+      "rev": "6656c9d332735ca6a27725e0fb45a1715c4372d9",
+      "src": "https://github.com/mistweaverco/kulala.nvim",
+      "version": "'6656c9d332735ca6a27725e0fb45a1715c4372d9'"
+    },
+    "nvim-sops": {
+      "rev": "1791eec21e78c9736ae504f02712a2f509c69b2c",
+      "src": "https://github.com/lucidph3nx/nvim-sops",
+      "version": "'1791eec21e78c9736ae504f02712a2f509c69b2c'"
+    },
+    "nvim-treesitter": {
+      "rev": "4916d6592ede8c07973490d9322f187e07dfefac",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'4916d6592ede8c07973490d9322f187e07dfefac'"
+    },
+    "oil.nvim": {
+      "rev": "0fcc83805ad11cf714a949c98c605ed717e0b83e",
+      "src": "https://github.com/stevearc/oil.nvim",
+      "version": "'0fcc83805ad11cf714a949c98c605ed717e0b83e'"
+    },
+    "render-markdown.nvim": {
+      "rev": "0fd43fb4b1f073931c4b481f5f3b7cea3749e190",
+      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+      "version": "'0fd43fb4b1f073931c4b481f5f3b7cea3749e190'"
+    },
+    "snacks.nvim": {
+      "rev": "ad9ede6a9cddf16cedbd31b8932d6dcdee9b716e",
+      "src": "https://github.com/folke/snacks.nvim",
+      "version": "'ad9ede6a9cddf16cedbd31b8932d6dcdee9b716e'"
+    },
+    "vim-alloy": {
+      "rev": "0273f88f7199189f9a0f32213a34ab778e226f86",
+      "src": "https://github.com/grafana/vim-alloy",
+      "version": "'0273f88f7199189f9a0f32213a34ab778e226f86'"
+    },
+    "vim-helm": {
+      "rev": "2c8525fd98e57472769d137317bca83e477858ce",
+      "src": "https://github.com/towolf/vim-helm",
+      "version": "'2c8525fd98e57472769d137317bca83e477858ce'"
+    },
+    "vim-log-highlighting": {
+      "rev": "1037e26f3120e6a6a2c0c33b14a84336dee2a78f",
+      "src": "https://github.com/mtdl9/vim-log-highlighting",
+      "version": "'1037e26f3120e6a6a2c0c33b14a84336dee2a78f'"
+    },
+    "vscode.nvim": {
+      "rev": "aa1102a7e15195c9cca22730b09224a7f7745ba8",
+      "src": "https://github.com/Mofiqul/vscode.nvim",
+      "version": "'aa1102a7e15195c9cca22730b09224a7f7745ba8'"
+    }
+  }
+}
