@@ -14,19 +14,6 @@ return {
     version = "4916d6592ede8c07973490d9322f187e07dfefac",
   },
   config = function()
-    -- Register custom powershell parser, built from a local checkout under your control.
-    local parsers = require("nvim-treesitter.parsers")
-    parsers.powershell = {
-      install_info = {
-        url = "~/code/other/tree-sitter-powershell",
-        files = { "src/parser.c", "src/scanner.c" },
-        branch = "main",
-        generate_requires_npm = false,
-        requires_generate_from_grammar = false,
-      },
-      filetype = "ps1",
-    }
-
     local installed = require("nvim-treesitter.config").get_installed()
     local missing = vim.iter(PARSERS):filter(function(p)
       return not vim.list_contains(installed, p)
