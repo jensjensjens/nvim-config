@@ -43,6 +43,7 @@ end
 -- Load the core modules --
 require("filetype")
 require("core.options")
+require("core.secrets")
 require("core.keymaps")
 require("core.lsp")
 require('vim._core.ui2').enable({})

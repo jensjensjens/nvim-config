@@ -56,6 +56,7 @@ opt.termguicolors = true
 opt.background = os_background()
 opt.signcolumn = "yes"
 opt.scrolloff = 15
+opt.updatetime = 250 -- CursorHold delay; drives current-line diagnostics
 
 -- spellcheck
 opt.spelllang = "en_us"

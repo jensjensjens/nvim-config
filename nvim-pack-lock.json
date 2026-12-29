@@ -1,9 +1,9 @@
 {
   "plugins": {
-    "kulala.nvim": {
-      "rev": "6656c9d332735ca6a27725e0fb45a1715c4372d9",
-      "src": "https://github.com/mistweaverco/kulala.nvim",
-      "version": "'6656c9d332735ca6a27725e0fb45a1715c4372d9'"
+    "grug-far.nvim": {
+      "rev": "21604255d0e8f9968322f61f2b6c09e5efe1285a",
+      "src": "https://github.com/MagicDuck/grug-far.nvim",
+      "version": "'21604255d0e8f9968322f61f2b6c09e5efe1285a'"
     },
     "nvim-sops": {
       "rev": "1791eec21e78c9736ae504f02712a2f509c69b2c",
@@ -34,16 +34,6 @@
       "rev": "0273f88f7199189f9a0f32213a34ab778e226f86",
       "src": "https://github.com/grafana/vim-alloy",
       "version": "'0273f88f7199189f9a0f32213a34ab778e226f86'"
-    },
-    "vim-helm": {
-      "rev": "2c8525fd98e57472769d137317bca83e477858ce",
-      "src": "https://github.com/towolf/vim-helm",
-      "version": "'2c8525fd98e57472769d137317bca83e477858ce'"
-    },
-    "vim-log-highlighting": {
-      "rev": "1037e26f3120e6a6a2c0c33b14a84336dee2a78f",
-      "src": "https://github.com/mtdl9/vim-log-highlighting",
-      "version": "'1037e26f3120e6a6a2c0c33b14a84336dee2a78f'"
     },
     "vscode.nvim": {
       "rev": "aa1102a7e15195c9cca22730b09224a7f7745ba8",

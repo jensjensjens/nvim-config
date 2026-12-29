@@ -12,11 +12,11 @@ keymap.set("n", "<Space>cP", ':let @+ = expand("%:p")<CR>', { silent = true, des
 keymap.set("n", "<Space>cD", ':let @+ = expand("%:h")<CR>', { silent = true, desc = "[C]opy [D]irectory path" })
 
 -- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
+-- See `:help vim.hl.hl_op()`
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
   group = highlight_group,
   pattern = "*",
